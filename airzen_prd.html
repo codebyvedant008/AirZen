@@ -1,0 +1,58 @@
+# AirZen Product Design Workflow
+## 1. Project Overview
+**App Name:** AirZen
+**Target Audience:** Beginners, Health-conscious individuals, Families.
+**Design Philosophy:** Clean, calming (Zen), and actionable.
+---
+## 2. Feature 1: Nearby Cleanest Area Recommendation
+**Goal:** Direct users to the best local air quality within their immediate vicinity to reduce "AQI anxiety."
+### Logic Flow
+1. **Trigger:** User opens the app or navigates to the "Explore" tab.
+2. **Input:** - `current_city`: Detect via GPS.
+   - `nearby_locations`: List of objects containing `location_name` and `aqi_value`.
+3. **Processing:**
+   - Scan the list of nearby monitoring stations.
+   - Apply `min()` function to identify the lowest AQI value.
+4. **Mock Data (Fallback):**
+   - *Area A (Bandra):* AQI 85
+   - *Area B (Powai):* AQI 42
+   - *Area C (Colaba):* AQI 110
+5. **Output Generation:** - Selection: Area B (42).
+   - **String:** "The cleanest nearby area is Powai with an AQI of 42 (Good air quality)."
+### UI Components (Google Stitch)
+* **Component:** `Material Card` (Elevated).
+* **Icon:** `sparkles` or `location_on`.
+* **Micro-copy:** "Breathe easier here."
+---
+## 3. Feature 2: Clean Air Score
+**Goal:** Translate technical AQI data into a gamified 0–100 health metric.
+### Conversion Logic
+| AQI Range | Score Range | Health Label | Color Theme |
+| :--- | :--- | :--- | :--- |
+| 0 – 50 | 90 – 100 | Excellent | #E8F5E9 (Mint) |
+| 51 – 100 | 70 – 89 | Good | #F1F8E9 (Light Green) |
+| 101 – 150 | 50 – 69 | Moderate | #FFF8E1 (Amber) |
+| 151 – 200 | 30 – 49 | Poor | #FBE9E7 (Deep Orange) |
+| 201 – 300 | 10 – 29 | Very Poor | #F3E5F5 (Purple) |
+| 301+ | 0 – 9 | Hazardous | #ECEFF1 (Slate) |
+### Logic Output
+* **System Formula:** Maps the `current_aqi` to the inverse `clean_air_score`.
+* **Output String:** "Your Clean Air Score is 72/100, which indicates moderate air quality."
+### UI Components (Google Stitch)
+* **Hero Component:** `Circular Progress Indicator`.
+* **Dynamic Background:** The screen background shifts color based on the Score Range.
+* **Typography:** Large `Display Medium` for the score number.
+---
+## 4. Screen Architecture
+### Screen A: Main Dashboard
+- **Header:** "Good Morning, User. Breathe deep."
+- **Hero:** Feature 2 (Clean Air Score Gauge).
+- **Sub-Hero:** Feature 1 (Nearby Area Recommendation Card).
+### Screen B: Air Deep Dive
+- List of 5 nearby locations sorted by cleanest first.
+- Weekly historical chart of the Clean Air Score.
+---
+## 5. Technical Requirements for Stitch
+- **Variables:** `var_location`, `var_aqi_val`, `var_zen_score`.
+- **States:** `Loading`, `Ideal`, `Error_No_GPS`.
+- **Transitions:** Ease-in-out animations (300ms) for score gauge filling.

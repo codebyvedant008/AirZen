@@ -1,0 +1,124 @@
+:root {
+  /* Core Palette */
+  --color-primary: #396851; /* Sage */
+  --color-primary-container: #8fcab0;
+  --color-on-primary-container: #0b2217;
+  --color-secondary: #466370; /* Muted Slate */
+  --color-tertiary: #845500; /* Amber */
+  --color-on-surface: #2b3437;
+  
+  /* Background / Surface */
+  --color-surface-bg: #f7fafc;
+  --color-surface-dim: #edf2f6;
+  --color-surface-container-lowest: #ffffff;
+  --color-surface-container-low: #f1f5f8;
+  --color-surface-container-high: #e2e8f0;
+  --color-surface-variant: rgba(241, 245, 248, 0.6); /* 60% opacity for glassmorphism */
+  
+  /* Condition Chips (Background fills) */
+  --color-condition-good: #E8F5E9;
+  --color-condition-moderate: #FFF8E1;
+  --color-condition-unhealthy: #FBE9E7;
+
+  /* Typography Defaults */
+  --font-display: 'Manrope', sans-serif;
+  --font-body: 'Inter', sans-serif;
+
+  /* Form & Elevation Tokens */
+  --radius-full: 9999px;
+  --radius-md: 0.75rem; /* 12px */
+  --radius-xl: 1.5rem; /* 24px */
+
+  --shadow-ambient: 0 8px 24px -4px rgba(43, 52, 55, 0.06); 
+  --border-ghost: 1px solid rgba(143, 202, 176, 0.15); /* outline-variant fallback at 15% opacity */
+}
+
+/* Base Body Resets */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--color-surface-bg);
+  color: var(--color-on-surface);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Helper Typographic Classes */
+.display-lg {
+  font-family: var(--font-display);
+  font-size: 3.5rem;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.display-md {
+  font-family: var(--font-display);
+  font-size: 2.75rem;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+}
+
+.headline-lg {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 600;
+}
+
+.body-md {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+.body-sm {
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  font-weight: 400;
+}
+
+.label-md {
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.label-sm {
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+/* Helper Layout Classes ("The Breathable Rule") */
+.glass-container {
+  background: var(--color-surface-variant);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-radius: var(--radius-md);
+  border: var(--border-ghost);
+}
+
+.lifted-card {
+  background-color: var(--color-surface-container-lowest);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-ambient);
+  padding: 24px;
+  /* Intentional spacing logic for grouping */
+  margin-bottom: 24px; 
+}
+
+.asymmetric-margin {
+  margin-left: 24px;
+  margin-right: 32px;
+}
+
+.no-lines {
+  border: none;
+}
